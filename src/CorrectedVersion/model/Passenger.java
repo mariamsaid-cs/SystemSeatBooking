@@ -1,10 +1,8 @@
-package model;
-
-import model.Booking;
+package CorrectedVersion.model;
 
 import java.util.LinkedList;
 
-// model.Passenger class to store a linked list of bookings for a passenger
+// Passenger class to store a linked list of bookings for a passenger
 public class Passenger {
     private int passengerId;
     private LinkedList<Booking> bookings;

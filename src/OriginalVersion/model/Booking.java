@@ -1,8 +1,8 @@
-package model;
+package OriginalVersion.model;
 
 import java.util.Date;
 
-// model.Booking class to store the passenger ID and seat number for a booking
+// OriginalVersion.model.Booking class to store the passenger ID and seat number for a booking
 public class Booking {
     private int passengerId;
     private String seatNumber;

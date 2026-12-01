@@ -1,7 +1,5 @@
-package model;
+package CorrectedVersion.model;
 
-
-import java.util.Date;
 
 // Enum to represent the different types of seats
 public enum SeatType {
