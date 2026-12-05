@@ -23,6 +23,9 @@ public enum SeatType {
         this.minRow = minRow;
     }
 
+    public int getMinRow(){return minRow;}
+    public int getMaxRow(){return maxRow;}
+
 
     /** Returns true if {@code row} falls inside this cabin's [minRow, maxRow] range. */
     public boolean isValidRow(int row){

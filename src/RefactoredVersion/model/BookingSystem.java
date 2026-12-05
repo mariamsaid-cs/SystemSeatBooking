@@ -1,13 +1,7 @@
 package RefactoredVersion.model;
 
-import jdk.dynalink.Operation;
-
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class BookingSystem {
     private final Map<String, Seat> seatMap;
@@ -16,24 +10,35 @@ public class BookingSystem {
     public record OperationResult(boolean success, String message){}
 
     public BookingSystem(){
+        this(List.of(
+                new FirstClassSeatFactory(),
+                new BusinessClassSeatFactory(),
+                new EconomyClassSeatFactory()
+        ));
+    }
+    public BookingSystem(List<SeatFactory> factories){
         this.seatMap = new HashMap<>();
         this.passengerMap = new HashMap<>();
-        initializeSeats();
-    }
-
-    private void initializeSeats(){
-        for(SeatType type : SeatType.values()){
-            for(int row = 1; row <= 30; row++){
-                if(!type.isValidRow(row)){
-                    continue;
-                }
-                for(char col = 'A'; col <= 'F'; col++){
-                    String seatNumber = row + String.valueOf(col);
-                    seatMap.put(seatNumber, new Seat(seatNumber, type));
-                }
+        for(SeatFactory factory : factories){
+            for(Seat seat : factory.creatCabinSeats()){
+                this.seatMap.put(seat.getSeatNumber(), seat);
             }
         }
     }
+
+//    private void initializeSeats(){
+//        for(SeatType type : SeatType.values()){
+//            for(int row = 1; row <= 30; row++){
+//                if(!type.isValidRow(row)){
+//                    continue;
+//                }
+//                for(char col = 'A'; col <= 'F'; col++){
+//                    String seatNumber = row + String.valueOf(col);
+//                    seatMap.put(seatNumber, new Seat(seatNumber, type));
+//                }
+//            }
+//        }
+//    }
 
     public OperationResult bookSeat(int passengerId,
                                     String passengerName,
@@ -87,5 +92,9 @@ public class BookingSystem {
         }
         matching.sort(Comparator.comparing(Seat::getSeatNumber));
         return matching;
+    }
+
+    public Passenger findPassenger(int passengerId){
+        return passengerMap.get(passengerId);
     }
 }
