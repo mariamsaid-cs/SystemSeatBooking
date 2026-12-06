@@ -26,10 +26,19 @@ public class Booking {
      * @param travelDate  non-null date of travel
      * @throws NullPointerException if {@code seatNumber} or {@code travelDate} is null
      */
-    public Booking(int passengerId, String seatNumber, LocalDate travelDate){
+    public Booking(int passengerId, String seatNumber, LocalDate travelDate) {
+        if (passengerId <= 0) {
+            throw new IllegalArgumentException("passengerId must be positive");
+        }
+        if (seatNumber == null || seatNumber.isBlank()) {
+            throw new IllegalArgumentException("seatNumber must not be null or blank");
+        }
+        if (travelDate == null) {
+            throw new IllegalArgumentException("travelDate must not be null");
+        }
         this.passengerId = passengerId;
-        this.seatNumber = Objects.requireNonNull(seatNumber, "seatNumber must not be null");
-        this.travelDate = Objects.requireNonNull(travelDate, "travelDate must not be null");
+        this.seatNumber = seatNumber;
+        this.travelDate = travelDate;
     }
 
     public int getPassengerId(){return passengerId;}

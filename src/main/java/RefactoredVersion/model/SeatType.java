@@ -19,6 +19,9 @@ public enum SeatType {
     private final int maxRow;
 
     SeatType(int minRow, int maxRow){
+        if(minRow <= 0 || maxRow < 0){
+            throw new IllegalArgumentException("Invalid row range: " + minRow + ".." + maxRow);
+        }
         this.maxRow = maxRow;
         this.minRow = minRow;
     }

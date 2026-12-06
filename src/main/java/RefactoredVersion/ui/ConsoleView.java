@@ -3,6 +3,7 @@ package RefactoredVersion.ui;
 import RefactoredVersion.model.Booking;
 import RefactoredVersion.model.BookingSystem;
 import RefactoredVersion.model.Seat;
+import RefactoredVersion.model.OperationResult;
 import RefactoredVersion.model.SeatType;
 
 import java.time.LocalDate;
@@ -13,8 +14,10 @@ import java.util.Scanner;
 
 public class ConsoleView {
     private final Scanner scanner;
+    private final BookingSystem bookingSystem;
 
-    public ConsoleView() {
+    public ConsoleView(BookingSystem b) {
+        this.bookingSystem = b;
         this.scanner = new Scanner(System.in);
     }
 
@@ -42,7 +45,7 @@ public class ConsoleView {
 
     public String promptValidSeatNumber(SeatType seatClass) {
         System.out.println("Enter seat number (e.g. 1A, 10C, 22F):");
-        String seatNumber = scanner.next().trim().toUpperCase(Locale.ROOT);
+        String seatNumber = scanner.nextLine().trim().toUpperCase(Locale.ROOT);
         if (!seatClass.isValidSeatNumber(seatNumber)) {
             showMessage("Invalid seat number for " + seatClass + ".");
             return null;
@@ -56,12 +59,12 @@ public class ConsoleView {
 
     public String promptPassengerName() {
         System.out.println("Enter passenger name:");
-        return scanner.next().trim();
+        return scanner.nextLine().trim();
     }
 
     public LocalDate promptTravelDate(String prompt) {
         System.out.println(prompt);
-        String input = scanner.next().trim();
+        String input = scanner.nextLine().trim();
         try {
             return LocalDate.parse(input);
         } catch (DateTimeParseException e) {
@@ -70,11 +73,11 @@ public class ConsoleView {
         }
     }
 
-    public void displayReservations(BookingSystem system) {
+    public void displayReservations() {
         System.out.println("\nCURRENT RESERVATIONS");
         for (SeatType type : SeatType.values()) {
             System.out.println("\n" + type + ":");
-            List<Seat> seats = system.getSeatsByType(type);
+            List<Seat> seats = this.bookingSystem.getSeatsByType(type);
             for (Seat seat : seats) {
                 List<Booking> bookings = seat.getBookings();
                 if (bookings.isEmpty()) {
@@ -90,7 +93,7 @@ public class ConsoleView {
         }
     }
 
-    public void showResult(BookingSystem.OperationResult result) {
+    public void showResult(OperationResult result) {
         System.out.println(result.message());
     }
 
@@ -105,7 +108,7 @@ public class ConsoleView {
     private int readInt(String prompt) {
         while (true) {
             System.out.println(prompt);
-            String input = scanner.next().trim();
+            String input = scanner.nextLine().trim();
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {

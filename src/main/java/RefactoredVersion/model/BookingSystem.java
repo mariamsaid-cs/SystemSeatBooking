@@ -7,8 +7,6 @@ public class BookingSystem {
     private final Map<String, Seat> seatMap;
     private final Map<Integer, Passenger> passengerMap;
 
-    public record OperationResult(boolean success, String message){}
-
     public BookingSystem(){
         this(List.of(
                 new FirstClassSeatFactory(),
@@ -45,6 +43,16 @@ public class BookingSystem {
                                     String seatNumber,
                                     SeatType seatClass,
                                     LocalDate travelDate){
+        if (passengerId <= 0) {
+            return new OperationResult(false, "Passenger ID must be positive.");
+        }
+        if (passengerName == null || passengerName.isBlank()) {
+            return new OperationResult(false, "Passenger name must not be blank.");
+        }
+        if (travelDate == null) {
+            return new OperationResult(false, "Travel date must not be null.");
+        }
+
         Seat seat = seatMap.get(seatNumber);
         if(seat == null || seat.getSeatType() != seatClass){
             return new OperationResult(false, "Seat " + seatNumber + " is not valid for " + seatClass + ".");
@@ -90,7 +98,9 @@ public class BookingSystem {
                 matching.add(seat);
             }
         }
-        matching.sort(Comparator.comparing(Seat::getSeatNumber));
+        matching.sort(Comparator
+                .comparing((Seat s) -> Integer.parseInt(s.getSeatNumber().replaceAll("\\D+", "")))
+                .thenComparing(s -> s.getSeatNumber().replaceAll("\\d+", "")));
         return matching;
     }
 

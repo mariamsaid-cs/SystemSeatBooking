@@ -9,9 +9,15 @@ public class Passenger {
     private final String name;
     private final List<Booking> bookings;
 
-    public Passenger(int id, String name){
+    public Passenger(int id, String name) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("passengerId must be positive");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name must not be null or blank");
+        }
         this.passengerId = id;
-        this.name = name;
+        this.name = name.trim();
         this.bookings = new ArrayList<>();
     }
 
@@ -21,10 +27,11 @@ public class Passenger {
 
     public List<Booking> getBookings(){return Collections.unmodifiableList(bookings);}
 
-    public void addBooking(Booking b){
+    public boolean addBooking(Booking b){
         if(b != null && !bookings.contains(b)){
-            bookings.add(b);
+            return bookings.add(b);
         }
+        return false;
     }
 
     public boolean removeBooking(Booking b){
