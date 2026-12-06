@@ -1,30 +1,53 @@
+# Flight Booking System
 
-# Airline Reservation System
+A refactored Java 17 flight seat reservation system built with Maven and tested with JUnit 5. It manages cabin layouts, date-specific seat availability, booking and cancellation workflows, and passenger reservation histories through a decoupled console interface.
 
-This is a Java-based command-line application that simulates an airline reservation system. It was developed by Juan Pablo Acevedo and Carlos Andres Tafurt as part of their undergraduate systems engineering coursework.
+## Project Structure
 
-## Description
+```text
+├── .github/
+│   └── workflows/
+│       └── maven.yml          # Automated build & test pipeline (GitHub Actions)
+├── src/
+│   ├── main/java/RefactoredVersion/
+│   │   ├── model/             # Domain entities, SeatType, SeatFactory subclasses, BookingSystem
+│   │   └── ui/                # ConsoleView and Main entry point
+│   └── test/java/RefactoredVersion/
+│       └── FlightBookingSystemTest.java
+└── pom.xml
+```
 
-The Airline Reservation System allows passengers to book seats on a flight, cancel bookings, and view available seats. It supports three classes of seats: First Class, Business Class, and Economy Class. Bookings are stored in memory using Java Maps and PriorityQueues.
+## Prerequisites
 
-## Requirements
+- **Java 17** (JDK 17)
+- **Apache Maven** (or Maven via your IDE)
 
-- Java](https://www.java.com/): The code generated in PlantUML is in Java, so you need to have the Java JDK installed on your system to be able to compile and run the generated code.
+## Setup
 
-- IDE of your choice: To compile and run the Java code, you will need an integrated development environment (IDE) of your choice, such as Eclipse, IntelliJ IDEA, NetBeans, etc.
+1. Clone the repository:
+   ```bash
+   git clone <your-repository-url>
+   cd <repository-folder>
+   ```
+
+2. Build the project and run the JUnit 5 test suite (37 tests):
+   ```bash
+   mvn test
+   ```
 
 ## Usage
 
-1. Clone the repository to your local machine.
-2. Open the project in your preferred IDE.
-3. Run the `Main` class to start the application.
-4. Follow the on-screen instructions to interact with the system.
+Run the console application using Maven:
 
-## Contributors
+```bash
+mvn compile exec:java -Dexec.mainClass="RefactoredVersion.ui.Main"
+```
 
-- Juan Pablo Acevedo
-- Carlos Andres Tafurt
+*(Alternatively, run `RefactoredVersion.ui.Main` directly from your IDE.)*
 
-## License
+### Available Operations
 
-This project is licensed under the MIT License. See the `LICENSE` file for details.
+- View available seats by cabin class (`FIRST_CLASS`, `BUSINESS_CLASS`, `ECONOMY_CLASS`) and travel date
+- Book a seat for a passenger on a specific date
+- Cancel an existing active booking (freeing the seat for rebooking while preserving history)
+- Inspect passenger booking histories
